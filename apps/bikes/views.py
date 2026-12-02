@@ -1,6 +1,5 @@
 """Vistas de la API para la gestión de motos."""
 
-from django.core.serializers import get_serializer
 from rest_framework import viewsets, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -17,6 +16,9 @@ class MotorcycleViewSet(viewsets.ModelViewSet):
     queryset = Bike.objects.all()
     serializer_class = BikeSerializer
     permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return Bike.objects.all().filter(id_fk_usuario=self.request.user)
 
     def create(self, request, *args, **kwargs):
         """Da de alta una moto para el usuario autenticado.
